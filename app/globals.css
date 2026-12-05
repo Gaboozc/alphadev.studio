@@ -3594,8 +3594,7 @@ button.case-thumb {
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  /* Claro: tronco #7A5828 (AA). Oscuro: no se toca, sigue --gold. */
-  color: #7A5828;
+  color: var(--gold);
   background: var(--gold-bg);
   border: 1px solid var(--gold-border);
   border-radius: 99px;
@@ -3603,18 +3602,9 @@ button.case-thumb {
 }
 
 .acad-badge-neutral {
-  /* Claro: ink-2 #6B5F52 (AA). Oscuro: no se toca, sigue --text-subtle. */
-  color: #6B5F52;
+  color: var(--text-subtle);
   background: var(--bg-alt);
   border-color: var(--border);
-}
-
-:root[data-theme='dark'] .acad-badge {
-  color: var(--gold);
-}
-
-:root[data-theme='dark'] .acad-badge-neutral {
-  color: var(--text-subtle);
 }
 
 .acad-item > p {

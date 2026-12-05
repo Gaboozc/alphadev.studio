@@ -1,6 +1,5 @@
 import type { Lesson } from '../types'
 import LessonContent, { parseInline } from './LessonContent'
-import { useAcadCopy } from '../useAcadCopy'
 
 // Cuerpo de una lección `type: 'project'`.
 //
@@ -11,7 +10,6 @@ import { useAcadCopy } from '../useAcadCopy'
 // y nada más, en las 92 lecciones de proyecto de toda la Academia.
 export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
   const { projectBrief, deliverables, rubrica, discussionPrompts, tasks, tip } = lesson
-  const C = useAcadCopy()
 
   return (
     <div className="acad-proyecto">
@@ -25,7 +23,7 @@ export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
 
       {deliverables && deliverables.length > 0 && (
         <section className="acad-proyecto-bloque">
-          <p className="acad-proyecto-etiqueta">{C.entregables}</p>
+          <p className="acad-proyecto-etiqueta">Entregables</p>
           <ul className="acad-proyecto-lista">
             {deliverables.map((d, i) => (
               <li key={i}>
@@ -39,7 +37,7 @@ export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
 
       {rubrica && rubrica.length > 0 && (
         <section className="acad-proyecto-bloque">
-          <p className="acad-proyecto-etiqueta">{C.queSeEvalua}</p>
+          <p className="acad-proyecto-etiqueta">Qué se evalúa</p>
           <ul className="acad-proyecto-lista">
             {rubrica.map((r, i) => (
               <li key={i}>
@@ -53,7 +51,7 @@ export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
 
       {tasks && tasks.length > 0 && (
         <section className="acad-proyecto-bloque">
-          <p className="acad-proyecto-etiqueta">{C.comoAbordarlo}</p>
+          <p className="acad-proyecto-etiqueta">Cómo abordarlo</p>
           <ol className="acad-proyecto-lista acad-proyecto-lista--numerada">
             {tasks.map((t, i) => (
               <li key={i}>
@@ -67,7 +65,7 @@ export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
 
       {discussionPrompts && discussionPrompts.length > 0 && (
         <section className="acad-proyecto-bloque">
-          <p className="acad-proyecto-etiqueta">{C.preguntasDebate}</p>
+          <p className="acad-proyecto-etiqueta">Para discutir</p>
           <ul className="acad-proyecto-lista">
             {discussionPrompts.map((p, i) => (
               <li key={i}>
@@ -81,7 +79,7 @@ export default function ProjectDetails({ lesson }: { lesson: Lesson }) {
 
       {tip && (
         <div className="acad-proyecto-tip">
-          <p className="acad-proyecto-tip-etiqueta">{C.tipProfesional}</p>
+          <p className="acad-proyecto-tip-etiqueta">Tip profesional</p>
           <p>{tip}</p>
         </div>
       )}
